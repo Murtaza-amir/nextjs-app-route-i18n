@@ -1,0 +1,14 @@
+{
+  "HomePage": {
+    "title": "Welcome AR",
+    "description": "Professional multilingual website"
+  },
+  "NotFound": {
+    "title": "Page Not Found AR",
+    "description": "The page you are looking for does not exist."
+  },
+  "AboutPage": {
+    "title": "About Page AR",
+    "description": "Learn more about our company."
+  }
+}
