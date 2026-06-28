@@ -1,28 +1,44 @@
-import {useLocale, useTranslations} from 'next-intl';
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
+import { getLocale, getTranslations } from 'next-intl/server';
 
-export async function generateMetadata({params}) {
-
-  const { locale } = await params;
+export async function generateMetadata() {
+  const locale = await getLocale();
 
   return {
-    title: 'About',
+    title: 'Title',
+    description: 'Description',
 
     alternates: {
-      canonical: `/${locale}`
-    }
+      canonical: `/${locale}/about`
+    },
+
+    openGraph: {
+      title: 'Title',
+      description: 'Description',
+      url: `/${locale}/about`,
+      siteName: 'Digital Graphiks',
+      type: 'website',
+
+      images: [
+        {
+          url: '/images/og-image.jpeg',
+          width: 1200,
+          height: 630,
+          alt: 'Digital Graphiks',
+        },
+      ],
+    },
   };
 }
 
-export default function Page() {
-  const locale = useLocale();
-  const t = useTranslations('AboutPage');
+export default async function Page() {
+  const t = await getTranslations('AboutPage');
 
   return (
     <main>
       <h1>{t('title')}</h1>
       <p>{t('description')}</p>
-      <Link href={`/${locale}/`}>Home</Link>
+      <Link href="/">Home</Link>
     </main>
   );
 }
